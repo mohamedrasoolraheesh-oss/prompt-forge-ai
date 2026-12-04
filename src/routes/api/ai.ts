@@ -5,6 +5,7 @@ import {
   AIError,
   PROVIDERS,
   completeText,
+  comparisonMessages,
   forgeMessages,
   heuristicScore,
   isDemoMode,
@@ -141,13 +142,7 @@ export const Route = createFileRoute("/api/ai")({
                   try {
                     const text = await completeText(
                       key,
-                      [
-                        {
-                          role: "system",
-                          content: body.system?.trim() || "You are a helpful, precise assistant.",
-                        },
-                        { role: "user", content: prompt },
-                      ],
+                      comparisonMessages(prompt, body.system),
                       body.temperature ?? 0.7,
                     );
                     const latency = Date.now() - started;

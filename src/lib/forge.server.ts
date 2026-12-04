@@ -44,6 +44,19 @@ export class AIError extends Error {
 
 type Msg = { role: "system" | "user"; content: string };
 
+const COMPARE_SYSTEM_PROMPT = "You are a helpful, precise assistant.";
+
+export function comparisonMessages(prompt: string, instructions?: string): Msg[] {
+  const userContent = instructions?.trim()
+    ? `Comparison instructions from the user:\n${instructions.trim()}\n\nPrompt to compare:\n${prompt}`
+    : prompt;
+
+  return [
+    { role: "system", content: COMPARE_SYSTEM_PROMPT },
+    { role: "user", content: userContent },
+  ];
+}
+
 async function gatewayFetch(model: string, messages: Msg[], opts: Record<string, unknown> = {}) {
   const key = apiKey();
   // Newer OpenAI reasoning models reject a custom temperature.
