@@ -23,6 +23,7 @@ export type Database = {
           prompt_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -57,6 +58,7 @@ export type Database = {
           name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           color?: string
           created_at?: string
@@ -87,6 +89,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_inr: number
           billing_cycle?: string
@@ -128,6 +131,7 @@ export type Database = {
           theme: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -169,8 +173,9 @@ export type Database = {
           temperature: number
           tokens: number
           user_id: string
-          variables: Json
+          variables: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           cost?: number
           created_at?: string
@@ -185,7 +190,7 @@ export type Database = {
           temperature?: number
           tokens?: number
           user_id: string
-          variables?: Json
+          variables?: NonNullable<Json>
         }
         Update: {
           cost?: number
@@ -201,7 +206,7 @@ export type Database = {
           temperature?: number
           tokens?: number
           user_id?: string
-          variables?: Json
+          variables?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -224,6 +229,7 @@ export type Database = {
           user_id: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -265,15 +271,16 @@ export type Database = {
           is_favorite: boolean
           model: string
           quality_score: number
-          score_breakdown: Json
+          score_breakdown: NonNullable<Json>
           style: string
-          suggestions: Json
+          suggestions: NonNullable<Json>
           tags: string[]
           title: string
           updated_at: string
           user_id: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           category?: string
           content: string
@@ -284,9 +291,9 @@ export type Database = {
           is_favorite?: boolean
           model?: string
           quality_score?: number
-          score_breakdown?: Json
+          score_breakdown?: NonNullable<Json>
           style?: string
-          suggestions?: Json
+          suggestions?: NonNullable<Json>
           tags?: string[]
           title: string
           updated_at?: string
@@ -303,9 +310,9 @@ export type Database = {
           is_favorite?: boolean
           model?: string
           quality_score?: number
-          score_breakdown?: Json
+          score_breakdown?: NonNullable<Json>
           style?: string
-          suggestions?: Json
+          suggestions?: NonNullable<Json>
           tags?: string[]
           title?: string
           updated_at?: string
@@ -332,6 +339,7 @@ export type Database = {
           subject: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -364,6 +372,7 @@ export type Database = {
           title: string
           variables: string[]
         }
+        ComputedFields: never
         Insert: {
           category: string
           content: string
@@ -395,6 +404,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
