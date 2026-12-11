@@ -15,6 +15,13 @@
       "when": 1793878051489,
       "tag": "0001_restrict_support_ticket_writes",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796991540096,
+      "tag": "0002_restrict_templates_to_signed_in_users",
+      "breakpoints": true
     }
   ]
 }
