@@ -32,9 +32,11 @@ export const Route = createFileRoute("/")({
         property: "og:description",
         content: "Generate, score, optimize and test AI prompts in one premium workspace.",
       },
+      { property: "og:url", content: "https://rebelpromptforge.lovable.app/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://rebelpromptforge.lovable.app/" }],
   }),
   component: Landing,
 });
@@ -312,6 +314,15 @@ function Landing() {
           </Link>
           <Link to="/faq" className="underline-offset-4 hover:text-foreground hover:underline">
             FAQ
+          </Link>
+          <Link to="/contact" className="underline-offset-4 hover:text-foreground hover:underline">
+            Contact
+          </Link>
+          <Link to="/privacy" className="underline-offset-4 hover:text-foreground hover:underline">
+            Privacy
+          </Link>
+          <Link to="/terms" className="underline-offset-4 hover:text-foreground hover:underline">
+            Terms
           </Link>
           <span className="ml-auto">© {new Date().getFullYear()} Rebel Prompt AI</span>
         </div>

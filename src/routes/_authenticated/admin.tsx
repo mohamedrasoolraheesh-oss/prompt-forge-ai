@@ -7,6 +7,7 @@ import {
   IndianRupee,
   LifeBuoy,
   Loader2,
+  Mail,
   ShieldCheck,
   Sparkles,
   Users,
@@ -519,6 +520,42 @@ function AdminPage() {
                 </article>
               );
             })}
+          </div>
+        )}
+      </section>
+
+      <section className="space-y-3">
+        <div className="flex items-center gap-2">
+          <Mail className="size-4 text-primary" aria-hidden />
+          <h2 className="font-display text-lg font-semibold">Website contact messages</h2>
+          <Badge variant="secondary" className="ml-auto">{data.contactSubmissions.length} recent</Badge>
+        </div>
+        {data.contactSubmissions.length === 0 ? (
+          <div className="border-y border-border py-8 text-center text-sm text-muted-foreground">
+            No website messages have been submitted.
+          </div>
+        ) : (
+          <div className="divide-y divide-border border-y border-border">
+            {data.contactSubmissions.map((submission) => (
+              <article key={submission.id} className="space-y-2 py-5">
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
+                  <div className="min-w-0">
+                    <h3 className="break-words font-medium">{submission.subject}</h3>
+                    <p className="mt-1 break-all text-xs text-muted-foreground">
+                      {submission.name} · <a className="underline underline-offset-4" href={`mailto:${encodeURIComponent(submission.email)}`}>{submission.email}</a>
+                    </p>
+                  </div>
+                  <time className="shrink-0 text-xs text-muted-foreground" dateTime={submission.created_at}>
+                    {new Date(submission.created_at).toLocaleDateString("en-IN", {
+                      day: "numeric",
+                      month: "short",
+                      year: "numeric",
+                    })}
+                  </time>
+                </div>
+                <p className="whitespace-pre-wrap break-words text-sm text-muted-foreground">{submission.message}</p>
+              </article>
+            ))}
           </div>
         )}
       </section>

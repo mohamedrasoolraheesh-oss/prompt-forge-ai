@@ -13,3 +13,4 @@ This is a TanStack Start + Supabase application.
 - Escape customer-controlled text through a shared HTML helper before generating printable invoices, so personal data remains inert in both billing views.
 - Keep comparison directions in user content under a server-owned system instruction, so callers cannot replace trusted AI instructions.
 - Keep search-provider verification files in `public/` with their original filenames and exact contents, so verification works at the required root URL.
+- Keep public contact submissions behind server-side validation and a honeypot, store them with server-only access, and notify the project owner so visitors cannot read or alter messages.

@@ -44,13 +44,18 @@ export const adminOverview = createServerFn({ method: "GET" })
     await assertAdmin(context);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
-    const [profiles, roles, prompts, tests, payments, supportTickets] = await Promise.all([
+    const [profiles, roles, prompts, tests, payments, supportTickets, contactSubmissions] = await Promise.all([
       supabaseAdmin.from("profiles").select("*").order("created_at", { ascending: false }),
       supabaseAdmin.from("user_roles").select("user_id, role"),
       supabaseAdmin.from("prompts").select("id, user_id, quality_score, created_at"),
       supabaseAdmin.from("prompt_tests").select("id, user_id, cost, created_at"),
       supabaseAdmin.from("payments").select("*").order("created_at", { ascending: false }),
       supabaseAdmin.from("support_tickets").select("*").order("created_at", { ascending: false }),
+      supabaseAdmin
+        .from("contact_submissions")
+        .select("id, name, email, subject, message, created_at")
+        .order("created_at", { ascending: false })
+        .limit(50),
     ]);
 
     const roleOf = new Map<string, "admin" | "user">();
@@ -91,6 +96,7 @@ export const adminOverview = createServerFn({ method: "GET" })
       users,
       payments: payments.data ?? [],
       supportTickets: supportTickets.data ?? [],
+      contactSubmissions: contactSubmissions.data ?? [],
       stats: {
         users: users.length,
         prompts: prompts.data?.length ?? 0,

@@ -22,6 +22,13 @@
       "when": 1796991540096,
       "tag": "0002_restrict_templates_to_signed_in_users",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797265943676,
+      "tag": "0003_create_private_contact_submissions",
+      "breakpoints": true
     }
   ]
 }

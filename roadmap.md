@@ -4,4 +4,5 @@
 - [x] Add a public FAQ page and connect it to the landing page and support flow.
 - [x] Add the uploaded Google verification file at the public site root and keep it in the project.
 - [x] Escape customer-provided invoice fields so printable invoices cannot run saved markup.
+- [ ] Add owner-notified public contact submissions, privacy and terms pages, and homepage links; verify and publish.
 - [ ] Complete the remaining launch-readiness audit items from the uploaded checklist.
