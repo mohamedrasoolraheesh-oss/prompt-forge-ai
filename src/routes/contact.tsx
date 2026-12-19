@@ -8,7 +8,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { createContactSubmission } from "@/lib/contact.functions";
-import { contactSubmissionInputSchema } from "@/lib/contact.validation";
+import {
+  contactSubmissionInputSchema,
+  type ContactSubmissionInput,
+} from "@/lib/contact.validation";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -51,9 +54,10 @@ const INITIAL_FIELDS: ContactFields = {
 function ContactPage() {
   const [fields, setFields] = useState(INITIAL_FIELDS);
   const [sent, setSent] = useState(false);
+  const [validationError, setValidationError] = useState("");
   const submitContact = useServerFn(createContactSubmission);
   const submission = useMutation({
-    mutationFn: (data: ContactFields) => submitContact({ data }),
+    mutationFn: (data: ContactSubmissionInput) => submitContact({ data }),
     onSuccess: () => {
       setSent(true);
       setFields(INITIAL_FIELDS);
@@ -62,6 +66,7 @@ function ContactPage() {
 
   function updateField(field: keyof ContactFields, value: string) {
     setSent(false);
+    setValidationError("");
     setFields((current) => ({ ...current, [field]: value }));
   }
 
@@ -69,9 +74,10 @@ function ContactPage() {
     event.preventDefault();
     const result = contactSubmissionInputSchema.safeParse(fields);
     if (!result.success) {
-      submission.reset();
+      setValidationError(result.error.issues[0]?.message ?? "Check the form fields and try again.");
       return;
     }
+    setValidationError("");
     submission.mutate(result.data);
   }
 
@@ -177,11 +183,11 @@ function ContactPage() {
             />
           </div>
 
-          {submission.isError && (
+          {(validationError || submission.isError) && (
             <p className="text-sm text-destructive" role="alert">
-              {submission.error instanceof Error
+              {validationError || (submission.error instanceof Error
                 ? submission.error.message
-                : "We couldn't send your message. Please try again."}
+                : "We couldn't send your message. Please try again.")}
             </p>
           )}
           {sent && (
